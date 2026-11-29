@@ -1,0 +1,323 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>E Health</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky top bar + tab nav, single column app on phone, 2-col grids on desktop. Clinical teal ground, saffron call-to-action. */
+:root{
+  --bg:#F3F7F6; --surface:#FFFFFF; --ink:#10302F; --muted:#587270; --line:#D5E2E0;
+  --brand:#0F6B63; --brand-ink:#FFFFFF; --cta:#E9772E; --cta-ink:#1E0F03;
+  --ok:#1E8A4C; --warn:#B7791F; --bad:#C0392B; --call-bg:#0B1F1E;
+  --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-body:'DM Sans','Segoe UI',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1A19; --surface:#132826; --ink:#E6F2F0; --muted:#8FAFAB; --line:#25423F;
+  --brand:#3FB5A8; --brand-ink:#06201D; --cta:#F29A58; --cta-ink:#1E0F03;
+  --ok:#52C98A; --warn:#E2B04F; --bad:#EE7B6E; --call-bg:#050F0E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1A19; --surface:#132826; --ink:#E6F2F0; --muted:#8FAFAB; --line:#25423F;
+  --brand:#3FB5A8; --brand-ink:#06201D; --cta:#F29A58; --cta-ink:#1E0F03;
+  --ok:#52C98A; --warn:#E2B04F; --bad:#EE7B6E; --call-bg:#050F0E; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:14px 8px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:22px}
+.logo svg{width:42px;height:42px;flex:none;overflow:visible}
+.logo .tile{fill:var(--brand)}.logo .mark{stroke:var(--brand-ink);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.logo .live{fill:var(--cta);stroke:var(--bg);stroke-width:2.5}
+.logo .word{display:grid;line-height:1}.logo .word b{font-size:23px;letter-spacing:-.01em}.logo .word b span{color:var(--brand)}
+.logo .word small{font-family:var(--f-body);font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.who{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:10px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+.view{display:none;padding-top:22px}.view.on{display:block}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding-block:10px 6px}
+.hero h1{font-size:clamp(28px,5.5vw,46px);font-weight:700}
+.hero p{color:var(--muted);max-width:46ch;margin:12px 0 0}
+.quick{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:13px;font-weight:500;color:var(--muted)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:70px}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--brand);color:var(--brand-ink)}
+.btn.cta{background:var(--cta);color:var(--cta-ink)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.sm{padding:8px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:26px}
+.perk{border-top:2px solid var(--brand);padding-top:10px}
+.perk b{display:block;font-family:var(--f-display);font-size:16px}
+.perk span{color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar>*{flex:1 1 180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;min-width:0}
+.doc-top{display:flex;gap:12px;align-items:center}
+.av{width:52px;height:52px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:19px;flex:none;position:relative}
+.av.on::after{content:"";position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2px solid var(--surface)}
+.doc h3{font-size:17px}.doc small{color:var(--muted);display:block}
+.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1 1 auto}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px solid currentColor;display:inline-block}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form .full{grid-column:1/-1}
+.pid{display:grid;gap:10px;background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:20px;margin-bottom:18px}
+.pid .id{font-family:var(--f-mono);font-size:24px;letter-spacing:.04em}
+.pid dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 16px;margin:0}
+.pid dt{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}.pid dd{margin:0;font-weight:500}
+.list{display:grid;gap:10px}
+.appt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.appt h3{font-size:16px}.appt small{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:34px 12px;border:1px dashed var(--line);border-radius:14px}
+.note{font-size:12.5px;color:var(--muted);margin-top:22px;border-left:3px solid var(--warn);padding-left:10px}
+/* call screen */
+#call{position:fixed;inset:0;z-index:50;background:var(--call-bg);color:#E6F2F0;display:none;flex-direction:column;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));gap:10px}
+#call.on{display:flex}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ch b{font-family:var(--f-display);font-size:18px}
+.timer{font-family:var(--f-mono);color:#7FD6CB}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.remote{border-radius:14px;background:#10302F;display:grid;place-items:center;position:relative;overflow:hidden;min-height:0}
+.remote .av{width:110px;height:110px;font-size:40px}
+.remote span{position:absolute;left:12px;bottom:10px;font-size:13px;background:#0008;padding:3px 10px;border-radius:99px}
+.side{display:grid;grid-template-rows:140px 1fr;gap:10px;min-height:0}
+.self{border-radius:14px;background:#17413E;display:grid;place-items:center;font-size:13px;color:#9CC8C3;position:relative}
+.chat{background:#0F2927;border-radius:14px;display:flex;flex-direction:column;min-height:0;padding:10px;gap:8px}
+.msgs{flex:1;overflow-y:auto;display:grid;gap:6px;align-content:start;font-size:13.5px}
+.msgs p{margin:0;padding:6px 10px;border-radius:10px;background:#17413E;max-width:90%}
+.msgs p.me{background:var(--cta);color:#1E0F03;justify-self:end}
+.chat form{display:flex;gap:6px}.chat input{background:#08201E;border-color:#25423F;color:#E6F2F0}
+.ctrls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.ctrls button{border:0;border-radius:99px;padding:12px 20px;font-weight:700;cursor:pointer;background:#1D4A46;color:#E6F2F0}
+.ctrls button[aria-pressed="true"]{background:#fff;color:#0B1F1E}
+.ctrls .end{background:#D64538;color:#fff}
+.demo{font-size:11px;text-align:center;color:#9CC8C3}
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr}.form{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .side{grid-template-columns:110px 1fr;grid-template-rows:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="bar">
+    <div class="logo" aria-label="E Health">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect class="tile" width="40" height="40" rx="11"/>
+        <path class="mark" d="M13 10v20M13 10h15M13 30h15M13 20h5l2.5-6 3.5 12 2-6h4"/>
+        <circle class="live" cx="35" cy="5" r="4"/>
+      </svg>
+      <span class="word"><b><span>E</span> Health</b><small>Online Doctor</small></span>
+    </div>
+    <div class="who" id="who">Registered nahi hain</div>
+  </div>
+  <nav role="tablist" aria-label="Menu">
+    <button role="tab" data-go="home" aria-selected="true">Home</button>
+    <button role="tab" data-go="doctors" aria-selected="false">Doctors</button>
+    <button role="tab" data-go="register" aria-selected="false">Registration</button>
+    <button role="tab" data-go="appts" aria-selected="false">Meri Appointments</button>
+  </nav>
+</header>
+
+<main>
+<section class="view on" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>Ghar baithe doctor se video call par check-up karwayen</h1>
+      <p>Pehle online registration karein, phir apni takleef chunein aur doctor se chat, audio ya video call par baat karein. Ghar se nikalne ki zaroorat nahi.</p>
+    </div>
+    <div class="quick">
+      <label for="qProblem">Aap ko kya masla hai?
+        <select id="qProblem"></select></label>
+      <button class="btn cta" id="qGo">Doctor dhoondein</button>
+      <button class="btn ghost" id="qReg">Pehle registration karein</button>
+    </div>
+  </div>
+  <div class="perks">
+    <div class="perk"><b>Online registration</b><span>Hospital admission ki tarah patient ID aur record ek jagah.</span></div>
+    <div class="perk"><b>Video call check-up</b><span>Doctor ke saath face-to-face baat, chat ke saath.</span></div>
+    <div class="perk"><b>Appointment booking</b><span>Apni marzi ka doctor aur waqt chunein.</span></div>
+    <div class="perk"><b>Medical history</b><span>Purani consultations ek hi list mein.</span></div>
+  </div>
+  <p class="note">Yeh demo app hai. Doctors ke naam aur fees misaali hain, aur video call ki screen sirf nazar aati hai. Asal doctors aur asal video ke liye server chahiye (neeche jawab mein tafseel hai).</p>
+</section>
+
+<section class="view" id="v-doctors">
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Doctor ka naam talash karein" aria-label="Doctor talash">
+    <select id="spec" aria-label="Specialist"></select>
+    <select id="avail" aria-label="Maujoodgi">
+      <option value="all">Sab doctors</option><option value="on">Abhi online</option>
+    </select>
+  </div>
+  <div class="grid" id="docGrid"></div>
+</section>
+
+<section class="view" id="v-register">
+  <div id="pidBox"></div>
+  <form class="panel form" id="regForm" novalidate>
+    <h2 class="full" style="font-size:22px">Patient registration</h2>
+    <label>Poora naam<input id="fName" required autocomplete="name" placeholder="Muhammad Ali"></label>
+    <label>Umar (saal)<input id="fAge" type="number" min="0" max="120" required placeholder="32"></label>
+    <label>Jins<select id="fSex"><option>Mard</option><option>Aurat</option><option>Dusra</option></select></label>
+    <label>Mobile number<input id="fPhone" type="tel" required autocomplete="tel" placeholder="03XX XXXXXXX"></label>
+    <label>CNIC (13 digit)<input id="fCnic" inputmode="numeric" placeholder="XXXXX-XXXXXXX-X"></label>
+    <label>Shehar<input id="fCity" autocomplete="address-level2" placeholder="Hyderabad"></label>
+    <label>Blood group<select id="fBlood"><option>Maloom nahi</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></label>
+    <label>Koi allergy ya purani bimari<input id="fHist" placeholder="Jaise: sugar, dawa se allergy"></label>
+    <label class="full">Abhi ki takleef<textarea id="fProb" placeholder="Masla kab se hai, kya alamat hain"></textarea></label>
+    <p id="regErr" class="full pill bad" style="display:none;border:0;padding:0"></p>
+    <div class="full"><button class="btn cta" type="submit">Register karein</button></div>
+  </form>
+</section>
+
+<section class="view" id="v-appts">
+  <div class="list" id="apptList"></div>
+</section>
+</main>
+</div>
+
+<div id="call" role="dialog" aria-modal="true" aria-label="Video call">
+  <div class="ch"><b id="cName">Doctor</b><span class="timer" id="cTime">00:00</span></div>
+  <div class="stage">
+    <div class="remote"><div class="av" id="cAv">D</div><span id="cState">Connect ho raha hai...</span></div>
+    <div class="side">
+      <div class="self" id="self">Aap (camera demo mein band)</div>
+      <div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div>
+        <form id="chatForm"><input id="chatIn" placeholder="Message likhein" aria-label="Message"><button class="btn sm cta">Bhejein</button></form></div>
+    </div>
+  </div>
+  <div class="ctrls">
+    <button id="bMic" aria-pressed="false">Mic band</button>
+    <button id="bCam" aria-pressed="false">Camera band</button>
+    <button class="end" id="bEnd">Call khatam</button>
+  </div>
+  <div class="demo">Demo call: asal audio/video nahi chalti.</div>
+</div>
+
+<script>
+(function(){
+var SPECS=['Jism ka aam masla (General Physician)','Bachon ke doctor (Pediatrician)','Aurton ke doctor (Gynecologist)','Dil ke doctor (Cardiologist)','Jild ke doctor (Dermatologist)','Zehni sehat (Psychiatrist)','Dant ke doctor (Dentist)'];
+var DOCS=[
+ {id:1,n:'Dr. Ayesha Khan',s:0,q:'MBBS, FCPS',exp:9,fee:500,on:true,slots:['09:00','10:30','14:00','17:30']},
+ {id:2,n:'Dr. Imran Shaikh',s:0,q:'MBBS',exp:6,fee:400,on:true,slots:['11:00','12:30','16:00']},
+ {id:3,n:'Dr. Sana Memon',s:1,q:'MBBS, DCH',exp:11,fee:700,on:false,slots:['10:00','13:00','18:00']},
+ {id:4,n:'Dr. Farhan Siddiqui',s:3,q:'MBBS, FCPS (Cardiology)',exp:15,fee:1500,on:true,slots:['15:00','16:30','19:00']},
+ {id:5,n:'Dr. Hina Abbasi',s:2,q:'MBBS, FCPS (Gynae)',exp:12,fee:1200,on:true,slots:['09:30','12:00','17:00']},
+ {id:6,n:'Dr. Zeeshan Rajput',s:4,q:'MBBS, MCPS',exp:7,fee:900,on:false,slots:['11:30','14:30']},
+ {id:7,n:'Dr. Maria Qureshi',s:5,q:'MBBS, FCPS (Psychiatry)',exp:10,fee:1300,on:true,slots:['10:00','15:30','20:00']},
+ {id:8,n:'Dr. Bilal Chandio',s:6,q:'BDS, RDS',exp:8,fee:800,on:true,slots:['12:00','13:30','18:30']}
+];
+var $=function(i){return document.getElementById(i)};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+ set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var patient=store.get('eh_patient',null), appts=store.get('eh_appts',[]);
+var mem={patient:patient,appts:appts};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function initials(n){return n.replace('Dr. ','').split(' ').map(function(w){return w[0]}).slice(0,2).join('')}
+
+/* tabs */
+function go(v){
+  document.querySelectorAll('.view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v)});
+  document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.go===v)});
+  if(v==='appts')renderAppts(); if(v==='register')renderPid(); window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+
+/* selects */
+['qProblem','spec'].forEach(function(id){
+  var s=$(id); s.innerHTML='<option value="all">'+(id==='spec'?'Sab specialist':'Masla chunein')+'</option>'+SPECS.map(function(x,i){return '<option value="'+i+'">'+x+'</option>'}).join('');
+});
+$('qGo').onclick=function(){$('spec').value=$('qProblem').value;renderDocs();go('doctors')};
+$('qReg').onclick=function(){go('register')};
+
+/* doctors */
+function renderDocs(){
+  var q=$('search').value.trim().toLowerCase(),sp=$('spec').value,av=$('avail').value;
+  var list=DOCS.filter(function(d){return (!q||d.n.toLowerCase().indexOf(q)>-1)&&(sp==='all'||d.s==+sp)&&(av==='all'||d.on)});
+  $('docGrid').innerHTML=list.length?list.map(function(d){
+    return '<article class="doc"><div class="doc-top"><div class="av'+(d.on?' on':'')+'">'+initials(d.n)+'</div><div><h3>'+d.n+'</h3><small>'+SPECS[d.s].split(' (')[0]+'</small></div></div>'+
+    '<div class="meta"><span>'+d.q+'</span><span><b>'+d.exp+'</b> saal tajurba</span><span>Fees <b>Rs '+d.fee+'</b></span></div>'+
+    '<span class="pill '+(d.on?'ok':'warn')+'" style="justify-self:start">'+(d.on?'Abhi online':'Offline')+'</span>'+
+    '<label>Waqt chunein<select data-slot="'+d.id+'">'+d.slots.map(function(t){return '<option>'+t+'</option>'}).join('')+'</select></label>'+
+    '<div class="row"><button class="btn cta sm" data-call="'+d.id+'"'+(d.on?'':' disabled')+'>Video call abhi</button><button class="btn ghost sm" data-book="'+d.id+'">Appointment lein</button></div></article>';
+  }).join(''):'<div class="empty" style="grid-column:1/-1">Is talash par koi doctor nahi mila.</div>';
+}
+['search','spec','avail'].forEach(function(i){$(i).addEventListener('input',renderDocs)});
+$('docGrid').addEventListener('click',function(e){
+  var c=e.target.closest('[data-call]'),b=e.target.closest('[data-book]');
+  if(c){if(!needReg())startCall(+c.dataset.call)}
+  if(b){if(needReg())return;var id=+b.dataset.book,d=DOCS.filter(function(x){return x.id===id})[0];
+    var t=document.querySelector('[data-slot="'+id+'"]').value;
+    appts.unshift({id:Date.now(),doc:id,time:t,status:'Booked'});store.set('eh_appts',appts);
+    b.textContent='Book ho gayi';b.disabled=true;setTimeout(function(){go('appts')},500)}
+});
+function needReg(){if(patient)return false;alert_(); return true}
+function alert_(){go('register');var e=$('regErr');e.style.display='block';e.textContent='Pehle registration karein, phir doctor se rabta hoga.'}
+
+/* register */
+function renderPid(){
+  $('pidBox').innerHTML=patient?'<div class="pid"><div>Patient ID</div><div class="id">'+patient.pid+'</div><dl>'+
+   [['Naam',patient.name],['Umar',patient.age+' saal'],['Mobile',patient.phone],['Shehar',patient.city||'-'],['Blood group',patient.blood],['Registration',patient.date]].map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl></div>':'';
+  $('who').textContent=patient?patient.name+' ('+patient.pid+')':'Registered nahi hain';
+}
+$('regForm').addEventListener('submit',function(e){
+  e.preventDefault();var er=$('regErr');er.style.display='none';
+  var name=$('fName').value.trim(),age=$('fAge').value,ph=$('fPhone').value.replace(/\D/g,'');
+  if(!name||!age||ph.length<10){er.style.display='block';er.textContent='Naam, umar aur sahi mobile number zaroori hain.';return}
+  patient={pid:'EH-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*90000)+10000),name:name,age:age,sex:$('fSex').value,
+    phone:$('fPhone').value.trim(),cnic:$('fCnic').value.trim(),city:$('fCity').value.trim(),blood:$('fBlood').value,hist:$('fHist').value.trim(),
+    prob:$('fProb').value.trim(),date:new Date().toLocaleDateString('en-GB')};
+  store.set('eh_patient',patient);renderPid();$('regForm').reset();window.scrollTo(0,0);
+});
+
+/* appointments */
+function renderAppts(){
+  $('apptList').innerHTML=appts.length?appts.map(function(a){var d=DOCS.filter(function(x){return x.id===a.doc})[0];
+   return '<div class="appt"><div><h3>'+d.n+'</h3><small>'+SPECS[d.s].split(' (')[0]+' · '+(a.date||'Aaj')+' · '+a.time+'</small></div><div class="row"><span class="pill '+(a.status==='Mukammal'?'ok':'warn')+'">'+a.status+'</span>'+
+    (a.status==='Booked'?'<button class="btn cta sm" data-join="'+a.id+'">Call join karein</button>':'')+'</div></div>'}).join(''):
+   '<div class="empty">Abhi koi appointment nahi hai. Doctors tab se doctor chun kar appointment lein.</div>';
+}
+$('apptList').addEventListener('click',function(e){var j=e.target.closest('[data-join]');if(!j)return;
+  var a=appts.filter(function(x){return x.id==+j.dataset.join})[0];startCall(a.doc,a.id)});
+
+/* call */
+var timer,sec=0,callAppt=null,replies=['Assalam o alaikum, boliye aap ko kya takleef hai?','Yeh masla kab se hai?','Koi dawa le rahe hain abhi?','Theek hai, main nuskha likh deta hoon. Paani zyada piyen aur aaram karein.'],ri=0;
+function startCall(id,apptId){
+  var d=DOCS.filter(function(x){return x.id===id})[0];callAppt=apptId||null;sec=0;ri=0;
+  $('cName').textContent=d.n;$('cAv').textContent=initials(d.n);$('cState').textContent='Connect ho raha hai...';
+  $('msgs').innerHTML='';$('cTime').textContent='00:00';$('call').classList.add('on');document.body.style.overflow='hidden';
+  setTimeout(function(){$('cState').textContent=d.n+' (online)';say(replies[ri++])},1400);
+  timer=setInterval(function(){sec++;$('cTime').textContent=('0'+Math.floor(sec/60)).slice(-2)+':'+('0'+sec%60).slice(-2)},1000);
+}
+function say(t,me){var p=document.createElement('p');if(me)p.className='me';p.textContent=t;$('msgs').appendChild(p);$('msgs').scrollTop=1e5}
+$('chatForm').addEventListener('submit',function(e){e.preventDefault();var v=$('chatIn').value.trim();if(!v)return;say(v,1);$('chatIn').value='';
+  if(ri<replies.length)setTimeout(function(){say(replies[ri++])},1100)});
+[['bMic','Mic'],['bCam','Camera']].forEach(function(x){$(x[0]).onclick=function(){var on=this.getAttribute('aria-pressed')==='true';this.setAttribute('aria-pressed',!on);this.textContent=x[1]+(on?' band':' chalu')}});
+$('bEnd').onclick=function(){
+  clearInterval(timer);$('call').classList.remove('on');document.body.style.overflow='';
+  var name=$('cName').textContent,d=DOCS.filter(function(x){return x.n===name})[0];
+  if(callAppt){appts.forEach(function(a){if(a.id===callAppt)a.status='Mukammal'})}
+  else appts.unshift({id:Date.now(),doc:d.id,time:'Video call',date:'Aaj',status:'Mukammal'});
+  store.set('eh_appts',appts);go('appts');
+};
+
+renderDocs();renderPid();
+})();
+</script>
+
+</body></html>
